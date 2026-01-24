@@ -1,11 +1,19 @@
-# Python Calculator
+# Python Arithmetic Functions
 
-A simple Python calculator module with basic arithmetic operations and corresponding unit tests.
+A simple Python project with basic arithmetic functions and corresponding unit tests, designed for learning Python and TDD.
 
 ## Features
 
-- Addition, subtraction, multiplication, and division functions
-- Unit tests for all operations
+- Addition, subtraction, multiplication, and division functions (see `arithmetic.py`)
+- Unit tests for all operations (see `arithmetic_test.py`)
+- Follows red-green TDD philosophy using pytest
+- Project instructions in `copilot-instructions.md`
+
+## Tech Stack
+- Python
+- pytest
+- Ubuntu
+- gh client
 
 ## Usage
 
@@ -14,10 +22,10 @@ A simple Python calculator module with basic arithmetic operations and correspon
    git clone <repo-url>
    cd python-copilot
    ```
-2. Use the `calc.py` module in your Python code:
+2. Use the arithmetic.py module in your Python code:
    ```python
-   import calc
-   result = calc.add(2, 3)
+   import arithmetic
+   result = arithmetic.add(2, 3)
    print(result)  # Output: 5
    ```
 
@@ -25,7 +33,7 @@ A simple Python calculator module with basic arithmetic operations and correspon
 
 Run the tests with:
 ```
-python -m unittest calc_test.py
+pytest arithmetic_test.py
 ```
 
 ## License
