@@ -6,6 +6,8 @@ A simple collection of mathematical functions written in python, just so I can g
 Python  
 pytest 
 Ubuntu  
+gh client
+
  
 ## Method 
 
