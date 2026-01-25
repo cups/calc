@@ -47,7 +47,5 @@ def divide(a, b):
     _validate_operands(a, b)
     if b == 0:
         raise ZeroDivisionError("division by zero")
-    if isinstance(a, float) or isinstance(b, float):
-        res = _to_decimal(a) / _to_decimal(b)
-        return _quantize_result(res)
-    return a / b
+    res = _to_decimal(a) / _to_decimal(b)
+    return _quantize_result(res)

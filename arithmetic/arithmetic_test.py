@@ -1,4 +1,4 @@
-# simple calculator's unit tests
+# simple arithmetic functions unit tests
 
 import pytest
 import math
@@ -20,6 +20,7 @@ def test_divide_simple():
     assert divide(6, 2) == 3
     assert divide(9, 3) == 3
     assert divide(5, 2) == 2.5
+    assert divide(100, 3) == 33.33
 
 
 @pytest.mark.parametrize("a,b,expected", [
@@ -172,3 +173,6 @@ def test_multiply_decimal_places_limited():
     for a, b, expected in cases:
         result = multiply(a, b)
         assert result == expected
+
+def test_multiply_decimal_rounding():
+    assert multiply(1.234, 2.345) == 2.89  # 1.234 * 2.345 = 2.89373, rounded to 2.89
