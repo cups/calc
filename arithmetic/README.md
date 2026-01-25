@@ -4,9 +4,9 @@ A simple Python project with basic arithmetic functions and corresponding unit t
 
 ## Features
 
-- Addition, subtraction, multiplication, and division functions (see `arithmetic.py`)
+- Addition, subtraction, multiplication, division and percentage functions (see `arithmetic.py`)
 - Unit tests for all operations (see `arithmetic_test.py`)
-- Follows red-green TDD philosophy using pytest
+- TDD lib used is pytest
 - Project instructions in `copilot-instructions.md`
 
 ## Tech Stack
@@ -17,12 +17,7 @@ A simple Python project with basic arithmetic functions and corresponding unit t
 
 ## Usage
 
-1. Clone the repository:
-   ```
-   git clone <repo-url>
-   cd python-copilot
-   ```
-2. Use the arithmetic.py module in your Python code:
+1. Use the arithmetic.py module in your Python code:
    ```python
    import arithmetic
    result = arithmetic.add(2, 3)
