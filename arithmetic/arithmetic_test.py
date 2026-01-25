@@ -1,7 +1,9 @@
 # simple calculator's unit tests
 
-import pytest 
-from arithmetic import add, minus, multiply
+import pytest
+import math
+from arithmetic import add, minus, multiply, divide
+# from arithmetic import percent, percent_add, percent_minus
 
 @pytest.mark.parametrize("a,b,expected", [
     (2, 3, 5),
@@ -12,6 +14,53 @@ from arithmetic import add, minus, multiply
 ])
 def test_add_numeric_cases(a, b, expected):
     assert add(a, b) == expected
+
+
+def test_divide_simple():
+    assert divide(6, 2) == 3
+    assert divide(9, 3) == 3
+    assert divide(5, 2) == 2.5
+
+
+@pytest.mark.parametrize("a,b,expected", [
+    (10, 2, 5),
+    (9, 3, 3),
+    (7.5, 2.5, 3.0),
+    (1, 3, 0.33),  # Should be rounded to 2 decimal places if using default PRECISION
+])
+def test_divide_numeric_cases(a, b, expected):
+    result = divide(a, b)
+    if isinstance(expected, float):
+        assert math.isclose(result, expected, rel_tol=1e-2)
+    else:
+        assert result == expected
+
+
+def test_divide_zero_division():
+    with pytest.raises(ZeroDivisionError):
+        divide(5, 0)
+
+
+def test_divide_errors():
+    with pytest.raises(ValueError):
+        divide(2, 'a')
+    with pytest.raises(ValueError):
+        divide(None, 3)
+
+
+#def test_percent_simple():
+#    assert percent(100, 10) == 10
+#    assert percent(200, 25) == 50
+
+
+#def test_percent_add_simple():
+#    assert percent_add(100, 10) == 110
+#    assert percent_add(200, 25) == 250
+
+
+#def test_percent_minus_simple():
+#    assert percent_minus(100, 10) == 90
+#    assert percent_minus(200, 25) == 150
 
 
 def test_add_properties_and_errors():
