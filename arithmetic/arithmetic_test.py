@@ -1,7 +1,7 @@
 # simple calculator's unit tests
 
 import pytest 
-from calc import add, minus, multiply
+from arithmetic import add, minus, multiply
 
 @pytest.mark.parametrize("a,b,expected", [
     (2, 3, 5),
