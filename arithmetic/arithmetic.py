@@ -21,21 +21,23 @@ def _quantize_result(dec):
     fmt = '0.' + '0' * PRECISION if PRECISION > 0 else '0'
     return float(dec.quantize(Decimal(fmt), rounding=ROUND_HALF_EVEN))
 
-def add(a, b):
+from typing import Union
+
+def add(a: Union[int, float], b: Union[int, float]) -> float:
     _validate_operands(a, b)
     if isinstance(a, float) or isinstance(b, float):
         res = _to_decimal(a) + _to_decimal(b)
         return _quantize_result(res)
     return a + b
 
-def minus(a, b):
+def minus(a: Union[int, float], b: Union[int, float]) -> float:
     _validate_operands(a, b)
     if isinstance(a, float) or isinstance(b, float):
         res = _to_decimal(a) - _to_decimal(b)
         return _quantize_result(res)
     return a - b
 
-def multiply(a, b):
+def multiply(a: Union[int, float], b: Union[int, float]) -> float:
     _validate_operands(a, b)
     if isinstance(a, float) or isinstance(b, float):
         res = _to_decimal(a) * _to_decimal(b)
@@ -43,22 +45,22 @@ def multiply(a, b):
     return a * b
 
 
-def divide(a, b):
+def divide(a: Union[int, float], b: Union[int, float]) -> float:
     _validate_operands(a, b)
     if b == 0:
         raise ZeroDivisionError("division by zero")
     res = _to_decimal(a) / _to_decimal(b)
     return _quantize_result(res)
 
-def percent(a, b):
+def percent(a: Union[int, float], b: Union[int, float]) -> float:
     _validate_operands(a, b)
     res = _to_decimal(a) * _to_decimal(b) / Decimal('100')
     return _quantize_result(res)
 
-def percent_add(a, b):
+def percent_add(a: Union[int, float], b: Union[int, float]) -> float:
     # Add b percent of a to a
     return add(a, percent(a, b))
 
-def percent_minus(a, b):
+def percent_minus(a: Union[int, float], b: Union[int, float]) -> float:
     # Subtract b percent of a from a
     return minus(a, percent(a, b))
