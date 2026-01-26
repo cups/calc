@@ -2,7 +2,30 @@
 
 import pytest
 import math
+import arithmetic
 from arithmetic import add, minus, multiply, divide, percent, percent_add, percent_minus
+
+# NB default is precision to 2 decimal places, changed in places for testing
+
+
+
+@pytest.mark.parametrize("a,b,expected", [
+    (2, 3, 5),
+    (-1, 1, 0),
+    (0, 0, 0),
+    (1.5, 2.5, 4),
+    (10**18, 1, 10**18 + 1),
+])
+def test_add_numeric_cases_precision_0(a, b, expected):
+    orig_precision = arithmetic.PRECISION
+    arithmetic.PRECISION = 0
+    try:
+        assert add(a, b) == expected
+        # Different numeric types
+        assert add(1, 2.0) == 3
+        assert add(0b10, 0x2) == 4
+    finally:
+        arithmetic.PRECISION = orig_precision
 
 @pytest.mark.parametrize("a,b,expected", [
     (2, 3, 5),
@@ -240,7 +263,6 @@ def test_add_properties_and_errors():
 
 
 def test_add_decimal_places_limited():
-    # results should not have more than 2 decimal places
     cases = [
         (1.005, 0.005, 1.01),
         (1.234, 0.001, 1.24),
@@ -278,6 +300,24 @@ def test_minus_numeric_cases(a, b, expected):
         minus('2', 2)
     with pytest.raises(ValueError):
         minus(2, '2')
+
+@pytest.mark.parametrize("a,b,expected", [
+    (5, 3, 2.000),
+    (0, 0, 0.000),
+    (-1, -1, 0.000),
+    (10, 5, 5.000),
+    (1.555, 0.5, 1.055),
+])
+def test_minus_numeric_cases_precision_3(a, b, expected):
+    orig_precision = arithmetic.PRECISION
+    arithmetic.PRECISION = 3
+    try:
+        assert minus(a, b) == expected
+        # Different numeric types
+        assert minus(3, 2.0) == 1.000
+        assert minus(0b10, 0x1) == 1.000
+    finally:
+        arithmetic.PRECISION = orig_precision
 
 
 def test_minus_properties_and_errors():
